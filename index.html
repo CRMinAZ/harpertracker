@@ -3,100 +3,51 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HarperTracker</title>
+  <title>HarperTracker v2</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#222" />
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <style>
-    :root {
-      --bg: #111;
-      --panel: #1b1b1b;
-      --muted: #8a8a8a;
-      --text: #f4f4f4;
-      --accent: #6aa6ff;
-      --accent-2: #ffd166;
-      --danger: #ff7a7a;
-    }
+    :root { --bg:#111; --panel:#1b1b1b; --muted:#8a8a8a; --text:#f4f4f4; --accent:#6aa6ff; --danger:#ff7a7a; }
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      position: sticky; top: 0;
-      background: linear-gradient(180deg, #151515, #111);
-      padding: 12px 16px;
-      border-bottom: 1px solid #222;
-      display: flex; gap: 12px; align-items: center; z-index: 5;
-    }
-    header h1 { font-size: 18px; margin: 0; font-weight: 600; letter-spacing: 0.5px; }
-    header .spacer { flex: 1; }
-    header button {
-      background: var(--panel); color: var(--text); border: 1px solid #2a2a2a; border-radius: 10px;
-      padding: 8px 12px; font-size: 14px;
-    }
-    .wrap {
-      display: grid; grid-template-columns: 320px 1fr; gap: 12px;
-      padding: 12px; height: calc(100% - 58px);
-    }
-    @media (max-width: 900px) {
-      .wrap { grid-template-columns: 1fr; height: auto; }
-    }
-    .panel {
-      background: var(--panel);
-      border: 1px solid #232323;
-      border-radius: 14px;
-      padding: 12px;
-    }
-    .panel h2 { font-size: 15px; margin: 0 0 8px 0; color: #ddd; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #2a2a2a; background: #101010; color: var(--text);
-      font-size: 14px;
-    }
-    textarea { min-height: 90px; }
-    label { font-size: 12px; color: var(--muted); display: block; margin-top: 8px; }
-    .btn {
-      background: #1f1f1f; border: 1px solid #2b2b2b; color: var(--text); padding: 10px 12px;
-      border-radius: 10px; font-size: 14px;
-    }
-    .btn.primary { background: var(--accent); border-color: transparent; color: #0d214d; font-weight: 600; }
-    .btn.warn { background: #2a1818; border-color: #3a2020; color: #ffb1b1; }
-    .btn.ghost { background: #151515; }
-    .tiny { font-size: 12px; color: var(--muted); }
-    .list {
-      max-height: 42vh; overflow: auto; padding: 0; margin: 0; list-style: none; border-radius: 10px; border: 1px solid #222;
-      background: #121212;
-    }
-    .list li {
-      padding: 10px 12px; border-bottom: 1px solid #1f1f1f; display: flex; align-items: center; gap: 10px;
-    }
-    .list li:last-child { border-bottom: none; }
-    .pill { padding: 4px 8px; border-radius: 999px; font-size: 12px; border: 1px solid #2b2b2b; background: #151515; color: #ddd; }
-    .color-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #0006; flex: none; }
-    .event {
-      border: 1px solid #242424; border-radius: 12px; padding: 10px; margin-bottom: 10px; background: #121212;
-    }
-    .event .meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap;}
-    .event .title { font-weight: 600; margin: 4px 0; }
-    .event .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-    .toolbar input, .toolbar select { width: auto; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .row-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    html, body { height:100%; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
+    header { position:sticky; top:0; background:linear-gradient(180deg,#151515,#111); padding:12px 16px; border-bottom:1px solid #222;
+             display:flex; gap:12px; align-items:center; z-index:5; }
+    header h1 { font-size:18px; margin:0; font-weight:600; letter-spacing:.5px; }
+    header .spacer { flex:1; }
+    header button, .btn { background:#1f1f1f; color:var(--text); border:1px solid #2b2b2b; border-radius:10px; padding:9px 12px; font-size:14px; }
+    .btn.primary { background: var(--accent); border-color: transparent; color:#0d214d; font-weight:600; }
+    .btn.warn { background:#2a1818; border-color:#3a2020; color:#ffb1b1; }
+    input, select, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2a2a2a; background:#101010; color:var(--text); font-size:14px; }
+    textarea { min-height:90px; }
+    .wrap { display:grid; grid-template-columns:340px 1fr; gap:12px; padding:12px; }
+    @media (max-width:900px){ .wrap{ grid-template-columns:1fr; } }
+    .panel { background:var(--panel); border:1px solid #232323; border-radius:14px; padding:12px; }
+    .panel h2 { font-size:15px; margin:0 0 8px 0; color:#ddd; }
+    .list { max-height:40vh; overflow:auto; list-style:none; padding:0; margin:0; border-radius:10px; border:1px solid #222; background:#121212; }
+    .list li { padding:10px 12px; border-bottom:1px solid #1f1f1f; display:flex; gap:10px; align-items:center; }
+    .pill { padding:4px 8px; border-radius:999px; font-size:12px; border:1px solid #2b2b2b; background:#151515; color:#ddd; }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .event { border:1px solid #242424; border-radius:12px; padding:10px; margin-bottom:10px; background:#121212; }
+    .event .meta { font-size:12px; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap; }
+    .event .title { font-weight:600; margin:4px 0; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
+    .tiny { font-size:12px; color:var(--muted); }
+    .color-dot { width:14px; height:14px; border-radius:50%; border:1px solid #0006; flex:none; }
+    .row-buttons { display:flex; gap:8px; flex-wrap:wrap; }
+    .section { margin-top:12px; }
+    .kbd { border:1px solid #2b2b2b; padding:0 6px; border-radius:6px; background:#151515; }
   </style>
 </head>
 <body>
   <header>
     <h1>HarperTracker</h1>
     <div class="spacer"></div>
-    <button class="btn ghost" id="installBtn" hidden>Install</button>
-    <button class="btn ghost" id="exportBtn" title="Export JSON">Export</button>
+    <button id="installBtn" class="btn" hidden>Install</button>
+    <button id="exportBtn" class="btn" title="Export JSON">Export</button>
     <input type="file" id="importFile" accept="application/json" hidden>
-    <button class="btn ghost" id="importBtn" title="Import JSON">Import</button>
+    <button id="importBtn" class="btn" title="Import JSON">Import</button>
   </header>
 
   <div class="wrap">
@@ -107,17 +58,30 @@
         <button class="btn" id="addTimelineBtn">Add</button>
       </div>
       <ul class="list" id="timelineList"></ul>
-      <div class="row-buttons" style="margin-top:8px">
+      <div class="row" style="margin-top:8px">
         <button class="btn warn" id="deleteTimelineBtn">Delete</button>
         <button class="btn" id="renameTimelineBtn">Rename</button>
       </div>
 
-      <h2 style="margin-top:14px">Characters</h2>
-      <div class="row">
-        <input id="newCharName" placeholder="Add character tag" />
-        <button class="btn" id="addCharBtn">Add</button>
+      <div class="section">
+        <h2>Characters</h2>
+        <div class="row">
+          <input id="newCharName" placeholder="Add character tag" />
+          <button class="btn" id="addCharBtn">Add</button>
+        </div>
+        <ul class="list" id="charList"></ul>
       </div>
-      <ul class="list" id="charList"></ul>
+
+      <div class="section">
+        <h2>Settings</h2>
+        <label>CSV auto-load URL <span class="tiny">(paste raw GitHub URL)</span></label>
+        <input id="csvUrl" placeholder="https://raw.githubusercontent.com/USER/harpertracker/main/Book1.csv" />
+        <div class="row">
+          <button class="btn" id="fetchCsvBtn">Fetch CSV now</button>
+          <label><input type="checkbox" id="autoFetchChk"> Auto-fetch on launch</label>
+        </div>
+        <div class="tiny">CSV columns: <span class="kbd">timeline</span>, <span class="kbd">title</span>, <span class="kbd">datetime</span>, <span class="kbd">tags</span>, <span class="kbd">color</span>, <span class="kbd">description</span></div>
+      </div>
     </aside>
 
     <main class="panel">
@@ -127,298 +91,286 @@
         <input type="date" id="filterEnd" />
         <select id="filterChar"><option value="">All characters</option></select>
         <button class="btn" id="clearFiltersBtn">Clear</button>
+        <button class="btn" id="printBtn">Print</button>
+        <button class="btn" id="importCsvBtn">Import CSV</button>
+        <input type="file" id="csvFile" accept=".csv,text/csv" hidden />
       </div>
-
       <section class="panel" style="background:#121212">
         <h2>New Event</h2>
-        <div class="grid">
-          <div class="row"><input id="eventTitle" placeholder="Short title" /></div>
-          <div class="row"><textarea id="eventDesc" placeholder="Details..."></textarea></div>
-          <div class="row">
-            <input type="datetime-local" id="eventWhen" />
-            <input type="color" id="eventColor" value="#6aa6ff" />
-          </div>
-          <div class="row">
-            <input id="eventChars" placeholder="Characters (comma-separated)" />
-          </div>
-          <div class="row-buttons">
-            <button class="btn primary" id="addEventBtn">Add Event</button>
-            <button class="btn" id="sortChronoBtn">Sort Chronologically</button>
-          </div>
+        <div class="row"><input id="eventTitle" placeholder="Short title" /></div>
+        <div class="row"><textarea id="eventDesc" placeholder="Details..."></textarea></div>
+        <div class="row">
+          <input type="datetime-local" id="eventWhen" />
+          <input type="color" id="eventColor" value="#6aa6ff" />
+        </div>
+        <div class="row"><input id="eventChars" placeholder="Characters (comma-separated)" /></div>
+        <div class="row">
+          <button class="btn primary" id="addEventBtn">Add Event</button>
+          <button class="btn" id="sortChronoBtn">Sort Chronologically</button>
         </div>
       </section>
-
-      <section style="margin-top:10px">
-        <div class="toolbar">
-          <div class="tiny">Tap titles to edit in place</div>
-          <div class="spacer"></div>
-          <button class="btn" id="printBtn">Print</button>
-        </div>
+      <section class="section">
+        <div class="tiny">Tip: Tap titles/descriptions to edit. Use the Settings panel to auto-fetch a CSV from GitHub.</div>
         <div id="events"></div>
       </section>
     </main>
   </div>
 
-  <script>
-    // --- Storage helpers ---
-    const KEY = "harpertracker_v1";
-    const state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify({ timelines: [], chars: [], selected: null }));
+<script>
+// ---- CSV parser (handles quotes, commas, newlines) ----
+function parseCSV(text) {
+  const rows = [];
+  let i = 0, cur = '', inQuotes = false, field = '', row = [];
+  while (i < text.length) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i+1] === '"') { field += '"'; i++; } // escaped quote
+        else { inQuotes = false; }
+      } else { field += c; }
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '
+' || c === '') {
+        // commit row if we have content or not empty
+        if (field.length || row.length) { row.push(field); rows.push(row); row = []; field = ''; }
+        // consume 
 
-    function save() {
-      localStorage.setItem(KEY, JSON.stringify(state));
-      render();
+        if (c === '' && text[i+1] === '
+') i++;
+      } else { field += c; }
     }
+    i++;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  // convert to objects using header
+  if (!rows.length) return [];
+  const header = rows[0].map(h => h.trim().toLowerCase());
+  return rows.slice(1).filter(r => r.some(x => (x||'').trim().length)).map(r => {
+    const obj = {};
+    header.forEach((h, idx) => obj[h] = (r[idx] || '').trim());
+    return obj;
+  });
+}
 
-    // --- Timelines ---
-    function addTimeline(name) {
-      if (!name) return;
-      const id = crypto.randomUUID();
-      state.timelines.push({ id, name, events: [] });
-      state.selected = id;
-      save();
-    }
-    function deleteTimeline() {
-      if (!state.selected) return;
-      const idx = state.timelines.findIndex(t => t.id === state.selected);
-      if (idx >= 0) { state.timelines.splice(idx, 1); state.selected = state.timelines[0]?.id || null; save(); }
-    }
-    function renameTimeline() {
-      const t = currentTimeline(); if (!t) return;
-      const name = prompt("Rename timeline", t.name); if (!name) return;
-      t.name = name; save();
-    }
-    function currentTimeline() {
-      return state.timelines.find(t => t.id === state.selected) || null;
-    }
+// ---- Storage ----
+const KEY = "harpertracker_v2";
+const state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify({ timelines: [], chars: [], selected: null, csvUrl: "", autoFetch:false }));
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); render(); }
 
-    // --- Characters ---
-    function addChar(name) {
-      name = (name || "").trim();
-      if (!name) return;
-      if (!state.chars.includes(name)) state.chars.push(name);
-      save();
-    }
-    function deleteChar(name) {
-      state.chars = state.chars.filter(c => c !== name);
-      // also prune from events
-      state.timelines.forEach(t => t.events.forEach(e => e.chars = (e.chars || []).filter(c => c !== name)));
-      save();
-    }
+// ---- Timelines ----
+function currentTimeline(){ return state.timelines.find(t => t.id === state.selected) || null; }
+function ensureTimeline(name){
+  let t = state.timelines.find(t => t.name === name);
+  if (!t) { t = { id: crypto.randomUUID(), name, events: [] }; state.timelines.push(t); }
+  return t;
+}
+function addTimeline(name){ if (!name) return; const t = ensureTimeline(name); state.selected = t.id; save(); }
+function deleteTimeline(){
+  if (!state.selected) return; const idx = state.timelines.findIndex(t => t.id === state.selected);
+  if (idx>=0){ state.timelines.splice(idx,1); state.selected = state.timelines[0]?.id || null; save(); }
+}
+function renameTimeline(){
+  const t = currentTimeline(); if (!t) return;
+  const name = prompt("Rename timeline", t.name); if (!name) return;
+  t.name = name; save();
+}
 
-    // --- Events ---
-    function addEvent() {
-      const t = currentTimeline(); if (!t) return alert("Create/select a timeline first.");
-      const title = document.getElementById("eventTitle").value.trim();
-      const desc = document.getElementById("eventDesc").value.trim();
-      const when = document.getElementById("eventWhen").value;
-      const color = document.getElementById("eventColor").value;
-      const chars = document.getElementById("eventChars").value.split(",").map(s=>s.trim()).filter(Boolean);
+// ---- Characters ----
+function addChar(name){ name=(name||'').trim(); if(!name) return; if(!state.chars.includes(name)) state.chars.push(name); }
+function deleteChar(name){
+  state.chars = state.chars.filter(c => c !== name);
+  state.timelines.forEach(t => t.events.forEach(e => e.chars = (e.chars||[]).filter(c => c!==name)));
+  save();
+}
 
-      if (!title) return alert("Title required");
-      t.events.push({ id: crypto.randomUUID(), title, desc, when, color, chars });
-      // add any new characters to tag list
-      chars.forEach(addChar);
-      // clear inputs
-      document.getElementById("eventTitle").value = "";
-      document.getElementById("eventDesc").value = "";
-      document.getElementById("eventWhen").value = "";
-      document.getElementById("eventChars").value = "";
-      save();
-    }
+// ---- Events ----
+function addEventManual(){
+  const t = currentTimeline(); if (!t) return alert("Create/select a timeline first.");
+  const title = document.getElementById('eventTitle').value.trim();
+  const desc  = document.getElementById('eventDesc').value.trim();
+  const when  = document.getElementById('eventWhen').value;
+  const color = document.getElementById('eventColor').value;
+  const chars = document.getElementById('eventChars').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if (!title) return alert("Title required");
+  t.events.push({ id: crypto.randomUUID(), title, desc, when, color, chars });
+  chars.forEach(addChar);
+  document.getElementById('eventTitle').value=''; document.getElementById('eventDesc').value='';
+  document.getElementById('eventWhen').value=''; document.getElementById('eventChars').value='';
+  save();
+}
+function updateEvent(id, patch){ const t=currentTimeline(); if(!t)return; const e=t.events.find(x=>x.id===id); if(!e)return; Object.assign(e, patch); save(); }
+function deleteEvent(id){ const t=currentTimeline(); if(!t)return; t.events = t.events.filter(e=>e.id!==id); save(); }
+function sortChrono(){ const t=currentTimeline(); if(!t)return; t.events.sort((a,b)=> new Date(a.when||'2100') - new Date(b.when||'2100')); save(); }
 
-    function updateEvent(id, patch) {
-      const t = currentTimeline(); if (!t) return;
-      const e = t.events.find(e => e.id === id); if (!e) return;
-      Object.assign(e, patch);
-      save();
-    }
+// ---- Import/Export JSON ----
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(state,null,2)], {type:"application/json"});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'harpertracker-data.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function importJSON(file){
+  const r = new FileReader();
+  r.onload = () => { try {
+    const data = JSON.parse(r.result);
+    if (!data.timelines) throw new Error("Invalid file");
+    Object.assign(state, data); save(); alert("Import successful");
+  } catch(e){ alert("Import failed: " + e.message); } };
+  r.readAsText(file);
+}
 
-    function deleteEvent(id) {
-      const t = currentTimeline(); if (!t) return;
-      t.events = t.events.filter(e => e.id !== id);
-      save();
-    }
+// ---- CSV Import (file) ----
+function importCSVFile(file){
+  const r = new FileReader();
+  r.onload = () => { try {
+    const rows = parseCSV(r.result);
+    applyCsvRows(rows);
+    alert("CSV imported");
+  } catch(e){ alert("CSV import failed: " + e.message); } };
+  r.readAsText(file);
+}
 
-    function sortChrono() {
-      const t = currentTimeline(); if (!t) return;
-      t.events.sort((a,b)=> new Date(a.when||"2100-01-01") - new Date(b.when||"2100-01-01"));
-      save();
-    }
+// ---- CSV Fetch (URL) ----
+async function fetchCSV(url){
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("Fetch failed: " + res.status);
+  const text = await res.text();
+  const rows = parseCSV(text);
+  applyCsvRows(rows);
+}
 
-    // --- Filters ---
-    function getFilters() {
-      return {
-        start: document.getElementById("filterStart").value,
-        end: document.getElementById("filterEnd").value,
-        char: document.getElementById("filterChar").value
-      };
-    }
-
-    // --- Render ---
-    function render() {
-      // timelines sidebar
-      const list = document.getElementById("timelineList");
-      list.innerHTML = "";
-      state.timelines.forEach(t => {
-        const li = document.createElement("li");
-        const dot = document.createElement("div"); dot.className="color-dot"; dot.style.background = "#444";
-        const btn = document.createElement("button"); btn.className="btn"; btn.textContent = t.name;
-        btn.style.flex = "1";
-        btn.onclick = () => { state.selected = t.id; save(); };
-        li.appendChild(dot); li.appendChild(btn);
-        list.appendChild(li);
-      });
-
-      // selects
-      const sel = document.getElementById("timelineSelect");
-      sel.innerHTML = "";
-      state.timelines.forEach(t=> {
-        const o = document.createElement("option"); o.value = t.id; o.textContent = t.name; sel.appendChild(o);
-      });
-      if (state.selected && !state.timelines.find(t=>t.id===state.selected)) state.selected = state.timelines[0]?.id || null;
-      if (state.selected) sel.value = state.selected;
-
-      // char list
-      const cl = document.getElementById("charList");
-      cl.innerHTML = "";
-      state.chars.forEach(c => {
-        const li = document.createElement("li");
-        const span = document.createElement("span"); span.className="pill"; span.textContent = c;
-        const del = document.createElement("button"); del.className="btn warn"; del.textContent = "✕"; del.onclick = ()=>deleteChar(c);
-        li.appendChild(span); li.appendChild(del);
-        cl.appendChild(li);
-      });
-
-      // filter char select
-      const fc = document.getElementById("filterChar");
-      const val = fc.value;
-      fc.innerHTML = "<option value=''>All characters</option>";
-      state.chars.forEach(c => { const o = document.createElement("option"); o.value=c; o.textContent=c; fc.appendChild(o); });
-      fc.value = val || "";
-
-      // events
-      const t = currentTimeline();
-      const wrap = document.getElementById("events");
-      wrap.innerHTML = "";
-      if (!t) { wrap.innerHTML = "<div class='tiny'>Create a timeline to get started.</div>"; return; }
-
-      let events = [...t.events];
-      const f = getFilters();
-      if (f.start) events = events.filter(e => !e.when || e.when >= f.start);
-      if (f.end) events = events.filter(e => !e.when || e.when <= (f.end + "T23:59"));
-      if (f.char) events = events.filter(e => (e.chars || []).includes(f.char));
-
-      events.forEach(e => {
-        const div = document.createElement("div"); div.className="event";
-
-        const meta = document.createElement("div"); meta.className="meta";
-        const dot = document.createElement("span"); dot.className="color-dot"; dot.style.background = e.color || "#6aa6ff";
-        const when = document.createElement("span"); when.textContent = e.when ? new Date(e.when).toLocaleString() : "—";
-        meta.appendChild(dot); meta.appendChild(when);
-
-        const title = document.createElement("div"); title.className="title"; title.contentEditable = "true"; title.textContent = e.title;
-        title.onblur = () => updateEvent(e.id, { title: title.textContent.trim() });
-
-        const desc = document.createElement("div"); desc.className="tiny"; desc.contentEditable = "true"; desc.textContent = e.desc || "";
-        desc.onblur = () => updateEvent(e.id, { desc: desc.textContent.trim() });
-
-        const tags = document.createElement("div"); tags.className="tags";
-        (e.chars || []).forEach(c => { const pill = document.createElement("span"); pill.className="pill"; pill.textContent=c; tags.appendChild(pill); });
-
-        const row = document.createElement("div"); row.className="row-buttons";
-        const editWhen = document.createElement("input"); editWhen.type="datetime-local"; editWhen.value = e.when || ""; editWhen.onchange = () => updateEvent(e.id, { when: editWhen.value });
-        const editColor = document.createElement("input"); editColor.type="color"; editColor.value = e.color || "#6aa6ff"; editColor.onchange = () => updateEvent(e.id, { color: editColor.value });
-        const editChars = document.createElement("input"); editChars.placeholder="Tags (comma)"; editChars.value = (e.chars || []).join(", ");
-        editChars.onblur = () => {
-          const arr = editChars.value.split(",").map(s=>s.trim()).filter(Boolean);
-          updateEvent(e.id, { chars: arr });
-          arr.forEach(addChar);
-        };
-        const del = document.createElement("button"); del.className="btn warn"; del.textContent="Delete"; del.onclick = ()=>deleteEvent(e.id);
-        row.append(editWhen, editColor, editChars, del);
-
-        div.append(meta, title, desc, tags, row);
-        wrap.appendChild(div);
-      });
-    }
-
-    // --- Export/Import ---
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "harpertracker-data.json";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-    function importJSON(file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (!data.timelines) throw new Error("Invalid file");
-          localStorage.setItem(KEY, JSON.stringify(data));
-          Object.assign(state, data);
-          render();
-          alert("Import successful");
-        } catch (e) {
-          alert("Import failed: " + e.message);
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // --- Print ---
-    function printView() {
-      window.print();
-    }
-
-    // --- Install prompt (if served with SW/manifest over HTTPS) ---
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById('installBtn');
-      btn.hidden = false;
-      btn.onclick = async () => {
-        btn.hidden = true;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      };
-    });
-
-    // --- Event bindings ---
-    document.getElementById("addTimelineBtn").onclick = () => addTimeline(document.getElementById("newTimelineName").value.trim());
-    document.getElementById("deleteTimelineBtn").onclick = deleteTimeline;
-    document.getElementById("renameTimelineBtn").onclick = renameTimeline;
-
-    document.getElementById("addCharBtn").onclick = () => addChar(document.getElementById("newCharName").value.trim());
-
-    document.getElementById("addEventBtn").onclick = addEvent;
-    document.getElementById("sortChronoBtn").onclick = sortChrono;
-
-    document.getElementById("exportBtn").onclick = exportJSON;
-    document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
-    document.getElementById("importFile").onchange = (e) => importJSON(e.target.files[0]);
-
-    document.getElementById("clearFiltersBtn").onclick = () => {
-      document.getElementById("filterStart").value = "";
-      document.getElementById("filterEnd").value = "";
-      document.getElementById("filterChar").value = "";
-      render();
+// ---- Apply CSV rows into state ----
+function applyCsvRows(rows){
+  let imported = 0;
+  rows.forEach(row => {
+    const tl = (row.timeline || 'Default').trim();
+    const t = ensureTimeline(tl);
+    const ev = {
+      id: crypto.randomUUID(),
+      title: row.title || 'Untitled',
+      desc: row.description || '',
+      when: row.datetime || '',
+      color: row.color || '#6aa6ff',
+      chars: (row.tags || '').split(',').map(s=>s.trim()).filter(Boolean)
     };
-    document.getElementById("printBtn").onclick = printView;
-    document.getElementById("timelineSelect").onchange = (e) => { state.selected = e.target.value; save(); };
-
-    // --- SW registration ---
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
-      });
+    // simple duplicate check within same timeline: title+when
+    const dup = t.events.find(e => (e.title||'')===ev.title && (e.when||'')===ev.when);
+    if (!dup) {
+      t.events.push(ev);
+      ev.chars.forEach(addChar);
+      imported++;
     }
+  });
+  save();
+  console.log("Imported rows:", imported);
+}
 
-    render();
-  </script>
+// ---- Filters/Render ----
+function getFilters(){ return { start: filterStart.value, end: filterEnd.value, char: filterChar.value }; }
+function render(){
+  // sidebar timelines
+  timelineList.innerHTML = '';
+  state.timelines.forEach(t => {
+    const li=document.createElement('li');
+    const name=document.createElement('button'); name.className='btn'; name.style.flex='1'; name.textContent=t.name;
+    name.onclick=()=>{ state.selected = t.id; save(); };
+    li.appendChild(name); timelineList.appendChild(li);
+  });
+  // selects
+  timelineSelect.innerHTML='';
+  state.timelines.forEach(t=>{ const o=document.createElement('option'); o.value=t.id; o.text=t.name; timelineSelect.appendChild(o); });
+  if (state.selected && !state.timelines.find(t=>t.id===state.selected)) state.selected = state.timelines[0]?.id || null;
+  if (state.selected) timelineSelect.value = state.selected;
+
+  // chars
+  charList.innerHTML='';
+  state.chars.forEach(c => {
+    const li=document.createElement('li');
+    const span=document.createElement('span'); span.className='pill'; span.textContent=c;
+    const del=document.createElement('button'); del.className='btn warn'; del.textContent='✕'; del.onclick=()=>deleteChar(c);
+    li.append(span, del); charList.appendChild(li);
+  });
+  // filter char select
+  const keep = filterChar.value;
+  filterChar.innerHTML = "<option value=''>All characters</option>";
+  state.chars.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.text=c; filterChar.appendChild(o); });
+  filterChar.value = keep || "";
+
+  // settings fields
+  csvUrl.value = state.csvUrl || '';
+  autoFetchChk.checked = !!state.autoFetch;
+
+  // events
+  const t = currentTimeline();
+  const wrap = document.getElementById('events'); wrap.innerHTML='';
+  if (!t) { wrap.innerHTML = "<div class='tiny'>Create a timeline to get started.</div>"; return; }
+  let events = [...t.events];
+  const f = getFilters();
+  if (f.start) events = events.filter(e => !e.when || e.when >= f.start);
+  if (f.end) events = events.filter(e => !e.when || e.when <= (f.end + "T23:59"));
+  if (f.char) events = events.filter(e => (e.chars||[]).includes(f.char));
+  events.forEach(e => {
+    const div=document.createElement('div'); div.className='event';
+    const meta=document.createElement('div'); meta.className='meta';
+    const dot=document.createElement('span'); dot.className='color-dot'; dot.style.background = e.color||'#6aa6ff';
+    const when=document.createElement('span'); when.textContent = e.when ? new Date(e.when).toLocaleString() : '—';
+    meta.append(dot, when);
+    const title=document.createElement('div'); title.className='title'; title.contentEditable='true'; title.textContent=e.title; title.onblur=()=>updateEvent(e.id,{title:title.textContent.trim()});
+    const desc=document.createElement('div'); desc.className='tiny'; desc.contentEditable='true'; desc.textContent=e.desc||''; desc.onblur=()=>updateEvent(e.id,{desc:desc.textContent.trim()});
+    const tags=document.createElement('div'); tags.style.display='flex'; tags.style.gap='6px'; (e.chars||[]).forEach(c=>{ const p=document.createElement('span'); p.className='pill'; p.textContent=c; tags.appendChild(p); });
+    const row=document.createElement('div'); row.className='row-buttons';
+    const dt=document.createElement('input'); dt.type='datetime-local'; dt.value=e.when||''; dt.onchange=()=>updateEvent(e.id,{when:dt.value});
+    const col=document.createElement('input'); col.type='color'; col.value=e.color||'#6aa6ff'; col.onchange=()=>updateEvent(e.id,{color:col.value});
+    const ch=document.createElement('input'); ch.placeholder='Tags (comma)'; ch.value=(e.chars||[]).join(', ');
+    ch.onblur=()=>{ const arr=ch.value.split(',').map(s=>s.trim()).filter(Boolean); updateEvent(e.id,{chars:arr}); arr.forEach(addChar); };
+    const del=document.createElement('button'); del.className='btn warn'; del.textContent='Delete'; del.onclick=()=>deleteEvent(e.id);
+    row.append(dt,col,ch,del);
+    div.append(meta,title,desc,tags,row);
+    wrap.appendChild(div);
+  });
+}
+
+// ---- Bindings ----
+addTimelineBtn.onclick = () => addTimeline(newTimelineName.value.trim());
+deleteTimelineBtn.onclick = deleteTimeline;
+renameTimelineBtn.onclick = renameTimeline;
+addCharBtn.onclick = () => { addChar(newCharName.value.trim()); save(); };
+addEventBtn.onclick = addEventManual;
+sortChronoBtn.onclick = sortChrono;
+exportBtn.onclick = exportJSON;
+importBtn.onclick = () => importFile.click();
+importFile.onchange = e => importJSON(e.target.files[0]);
+printBtn.onclick = () => window.print();
+timelineSelect.onchange = e => { state.selected = e.target.value; save(); };
+clearFiltersBtn.onclick = () => { filterStart.value=''; filterEnd.value=''; filterChar.value=''; render(); };
+importCsvBtn.onclick = () => csvFile.click();
+csvFile.onchange = e => importCSVFile(e.target.files[0]);
+
+fetchCsvBtn.onclick = async () => {
+  try {
+    state.csvUrl = csvUrl.value.trim();
+    save();
+    if (!state.csvUrl) return alert("Paste a CSV URL first.");
+    await fetchCSV(state.csvUrl);
+    alert("CSV fetched and imported");
+  } catch (e) {
+    alert(e.message);
+  }
+};
+autoFetchChk.onchange = () => { state.autoFetch = autoFetchChk.checked; save(); };
+
+// PWA install prompt
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; installBtn.hidden=false; installBtn.onclick=async()=>{ installBtn.hidden=true; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; }; });
+
+// Auto-fetch on launch
+window.addEventListener('load', async () => {
+  try {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+    if (state.autoFetch && state.csvUrl) await fetchCSV(state.csvUrl);
+  } catch(e) { console.warn("Auto-fetch failed:", e); }
+  render();
+});
+</script>
 </body>
 </html>
